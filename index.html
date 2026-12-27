@@ -2040,11 +2040,11 @@ setTimeout(()=>{try{let ch=0;Object.keys(S.bm||{}).forEach(id=>{if(S.bm[id]&&!(S
 try{navigator.storage?.persist?.()}catch{}
 /* ===== Shorty (pionowe karty z newsami IT) + Pulse Assistant ===== */
 function aiTop(n){return[...pool].filter(p=>p.url&&p.t).sort((a,b)=>(b.e||0)-(a.e||0)||(b.at||0)-(a.at||0)).slice(0,n)}
-const AI_ON=true;
+const AI_ON=false;
 var GSTAR='<use href="#gmI" width="24" height="24"/>';
 const aiPow=()=>`<div class="ai-pow"><span>powered by</span><svg viewBox="0 0 24 24" aria-hidden="true">${GSTAR}</svg><b>Gemini</b></div>`;
 function aiSoon(){let d=$('#pcAI');if(!d){d=document.createElement('dialog');d.id='pcAI';d.className='pc-pick ai';document.body.append(d);d.addEventListener('click',e=>{if(e.target===d)d.close()})}
- d.innerHTML=`<div class="pcp-grab"></div><div class="pc-pickh"><div><b>Pulse Assistant</b><small>Asystent AI</small></div><button type="button" class="pcp-x" data-a="pc-aix" aria-label="Zamknij"><span class="ms">close</span></button></div><div class="ai-soon"><i class="tw t1"></i><i class="tw t2"></i><i class="tw t3"></i><div class="ai-orb"><svg class="ai-star" viewBox="0 0 24 24" aria-hidden="true">${GSTAR}</svg></div><span class="ai-badge"><span class="ms">construction</span> Wkrótce</span><h3>Asystent AI już wkrótce</h3><p>Dopieszczamy Pulse Assistant – inteligentnego towarzysza do newsów z IT, kodu i nauki. Uruchomimy go w jednej z najbliższych aktualizacji.</p><ul class="ai-feat"><li><span class="ms">newspaper</span> Streszczanie newsów</li><li><span class="ms">code</span> Pomoc przy kodzie</li><li><span class="ms">school</span> Wyjaśnianie trudnych pojęć</li></ul></div>${aiPow()}`;if(!d.open)d.showModal()}
+ d.innerHTML=`<div class="pcp-grab"></div><div class="pc-pickh"><div><b>Pulse Assistant</b><small>Asystent AI</small></div><button type="button" class="pcp-x" data-a="pc-aix" aria-label="Zamknij"><span class="ms">close</span></button></div><div class="ai-soon"><i class="tw t1"></i><i class="tw t2"></i><i class="tw t3"></i><div class="ai-orb"><svg class="ai-star" viewBox="0 0 24 24" aria-hidden="true">${GSTAR}</svg></div><span class="ai-badge"><span class="ms">construction</span> Wkrótce</span><h3>Zostały ostatnie szlify</h3><p>Nadal pracujemy nad Pulse Assistant. Pisanie jest na razie wyłączone, wróci, gdy wszystko będzie gotowe.</p><ul class="ai-feat"><li><span class="ms">newspaper</span> Streszczanie newsów</li><li><span class="ms">code</span> Pomoc przy kodzie</li><li><span class="ms">school</span> Wyjaśnianie trudnych pojęć</li></ul></div>${aiPow()}`;if(!d.open)d.showModal()}
 function pcInjectAI(){const f=$('#feed');if(!f||view!=='exp'||q||f.querySelector('#aiCard'))return;f.insertAdjacentHTML('afterbegin',`<button id="aiCard" type="button" class="ai-card" data-a="pc-aiopen"><svg class="ai-ci" viewBox="0 0 24 24" aria-hidden="true">${typeof GSTAR==='string'?GSTAR:''}</svg><span><b>Pulse Assistant</b><small>Zapytaj o newsy, kod i naukę</small></span><i class="ai-pill">Beta</i></button>`)}
 const AI_MODEL='gemini-3.5-flash-lite',AI_SYS='Jesteś Pulse Assistant – wszechstronnym asystentem AI wbudowanym w platformę Pulse (newsy o technologii i informatyce, czat, znajomi). Odpowiadaj po polsku (chyba że użytkownik pisze w innym języku), rzeczowo i przyjaźnie. Używaj Markdown: listy, **pogrubienia** i bloki kodu z nazwą języka. Nie zmyślaj faktów – gdy nie jesteś pewien, powiedz to. Pomagasz w programowaniu, nauce, pisaniu tekstów, tłumaczeniach i analizie newsów.';
 const AI={s:null,gm:null,d:null,LM:null,chk:false,busy:false,stop:false,t:[],h:[]};
@@ -2135,29 +2135,20 @@ document.addEventListener('contextmenu',e=>{if(!e.target.closest('input,textarea
 document.addEventListener('selectstart',e=>{if(!(e.target.closest&&e.target.closest('input,textarea,.ai-m'))&&!(e.target.nodeType===3&&e.target.parentElement?.closest('input,textarea,.ai-m')))e.preventDefault()});
 document.addEventListener('dragstart',e=>{if(e.target.tagName==='IMG'||e.target.tagName==='A')e.preventDefault()});
 /* ===== Okno „Co nowego” (po aktualizacji i z Ustawień) ===== */
-const APP_VER='2026.12.24';
-const NEWS=[['Nowe',[
-['chat_bubble','Komentarze do artykułów','Przycisk dymka na karcie posta pobiera komentarze z dyskusji (np. Hacker News) i ze strony artykułu, jeśli je ma. Możesz poprosić asystenta o podsumowanie dyskusji.'],
-['forum','Pulse Connect w nowej odsłonie','Pasek „Aktywni teraz”, filtry rozmów (wszystkie, nieprzeczytane, przypięte), przypinanie i wyciszanie, wyszukiwanie w rozmowie oraz osobny motyw kolorystyczny dla każdej rozmowy. Opcje znajdziesz pod ⋮ w nagłówku rozmowy.'],
-['group','Znajomi i zaproszenia','Wysyłaj zaproszenia, akceptuj je pojedynczo lub wszystkie naraz i dostawaj powiadomienia na żywo. Aktywni znajomi mają zieloną kropkę.'],
-['send','Wysyłanie postów znajomym','Nowe okno z sekcjami „Znajomi”, „Ostatnie rozmowy” i „Inni w Pulse”. Wybierz kilka osób, dopisz wiadomość i śledź status wysyłki każdej z nich.'],
-['ios_share','Nowe udostępnianie','Wyślij post przez WhatsApp, Telegram, X, Facebook, LinkedIn lub e-mail z prawdziwymi logami aplikacji. Możesz też skopiować link jednym dotknięciem.'],
-['bookmarks','Zapisane z kolekcjami','Szukaj w zapisanych, sortuj je i przypisuj do „Do przeczytania” lub „Ulubione”. Post zapiszesz też dwukrotnym dotknięciem.'],
-['emoji_events','Seria dni i odznaki','Wchodź codziennie, żeby budować serię. W profilu czeka osiem odznak do zdobycia, a nową zobaczysz od razu w komunikacie.'],
-['palette','Motywy i płynny gradient','Sześć motywów (Pulse, Ocean, Sunset, Mint, Aurora, Mono) zmienia gradient całego tła, belek i przycisków. Wybierzesz je w Ustawieniach.'],
-['text_increase','Lepszy czytnik','Zmieniaj rozmiar tekstu, zapisuj, udostępniaj i wysyłaj artykuł znajomemu z szklanej kapsuły na dole ekranu.'],
-['auto_awesome','Pulse Assistant (beta)','Zapytaj o newsy, kod i naukę albo poproś o streszczenie artykułu przyciskiem ✨ w czytniku. Asystent czeka w zakładce Eksploruj.']]],
+const APP_VER='2026.12.27';
+const NEWS=[
+['Nowe',[
+['blur_on','Nowy liquid glass','Menu, karty po prawej i panel Zapisanych dostały świeży, szklany wygląd.'],
+['devices_fold','Układ na każdy ekran','Aplikacja wykorzystuje całą szerokość okna, a na szerokich ekranach pokazuje posty w kilku kolumnach.'],
+['auto_awesome','Płynne przejścia','Elementy przesuwają się na nowe miejsca, gdy zmienia się układ okna.']]],
 ['Ulepszone',[
-['photo_library','Posty jak na Instagramie','Duże zdjęcia od krawędzi do krawędzi, domena jako pastylka na zdjęciu, ikony akcji pod zdjęciem i opis w stylu podpisu.'],
-['blur_on','Liquid glass w całej aplikacji','Szklany pasek nawigacji, kapsuły, zakładki i okna dopasowane do wybranego motywu.'],
-['view_carousel','Karuzela ze zdjęciami','W „Najważniejszych” pokazują się tylko posty z już pobranym zdjęciem.'],
-['speed','Szybsze i lżejsze działanie','Płynniejsze przewijanie dzięki wirtualizacji listy, mniej zapisów w pamięci, tryb oszczędny dla słabszych telefonów i usypianie aplikacji po 5 minutach w tle.'],
-['devices_fold','Składane telefony','Dopasowany układ na Samsungach Galaxy Z Fold i Flip.'],
-['touch_app','Gesty i skróty','Dwukrotne dotknięcie zapisuje post, dotknięcie małej belki wraca na górę, a na komputerze działają klawisze J, K, S i /. Pasek „Brak połączenia” ostrzega o utracie sieci.'],
-['lock','Brak przypadkowego kopiowania','Przytrzymanie tekstu lub ikony nie otwiera już menu przeglądarki.']]],
+['view_carousel','Górna belka i zakładki','Nowa kapsuła zakładek i belka, która płynnie zwija się podczas przewijania.'],
+['photo_library','Układ postów','Krótkie i długie posty dopasowują się do siebie bez pustych dziur.'],
+['bookmark_added','Zapisane','Czytelniejsza wyszukiwarka i filtry w kształcie pigułek.']]],
 ['Naprawione',[
-['bookmark_added','Zapisane nie znikają','Zapisane posty zostają po aktualizacji i odświeżeniu źródeł.'],
-['bug_report','Mniej błędów','Koniec z napisem „Odświeżanie” w Pulse Connect, z czarnymi tłami za przyciskami i ze zdublowanymi tytułami. Ikony z Google Fonts zastąpiły emotki (reakcje pod wiadomościami zostały).']]]];
+['bug_report','Źródła i błędy','Krótsze komunikaty o niepobranych źródłach i ponawianie pobierania w podglądach, które je blokowały.'],
+['touch_app','Ustawienia','Zmiana opcji nie powinna już przewijać listy na dół.'],
+['palette','Drobne detale','Równe rogi kart, pełny podgląd motywu Systemowego i spójne podświetlenie Pulse Connect.']]]];
 const WN={i:0};
 const wnPages=()=>{const P=[];NEWS.forEach(([h,L])=>{const t=Math.ceil(L.length/3);for(let k=0;k<t;k++)P.push([h,L.slice(k*3,k*3+3),k+1,t])});return P};
 function wnRender(){const d=$('#pcNew');if(!d)return;const P=wnPages(),[h,L,pi,pt]=P[WN.i],last=WN.i===P.length-1,M=x=>`<span class="ms">${x}</span>`;let n=0;
@@ -2406,6 +2397,18 @@ html body .sv-c select{padding:0 14px;color:inherit}
 html body .sv-c select option{background:var(--bg);color:var(--tx)}
 html body .sv-clr{width:40px;height:40px}
 </style>
+<style id="card-corners">
+html body .app .fc{border:0!important;border-radius:28px!important;overflow:hidden;isolation:isolate;clip-path:inset(0 round 28px)}
+html body .app .fc img,html body .app .fc .fg{border-radius:inherit}
+html body .app .fc .fg{position:absolute;inset:0}
+html body .app .post{border-radius:28px!important}
+</style>
+<style id="tags-grid">
+html body .app .tg2{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))!important;gap:10px!important;padding:4px 12px 10px!important;border:0!important;background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html body .app .tg2 .tt{padding:14px 18px!important;border-radius:22px!important;border:1px solid rgba(255,255,255,.2)!important;background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.04))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)!important;transition:transform .2s}
+html body .app .tg2 .tt:hover{transform:translateY(-3px)}
+html body .app .tg2 .tt:nth-child(-n+2){background:linear-gradient(135deg,rgba(79,140,255,.45),rgba(139,92,246,.35))!important}
+</style>
 <style id="fluid">
 html body .app{width:100%!important;max-width:none!important;margin:0!important;box-sizing:border-box}
 html body .app main.mid{max-width:none!important;width:100%;min-width:0;margin-inline:0!important}
@@ -2435,5 +2438,23 @@ const save=()=>{mode=layout();old=new Map(items().map(e=>[e,pos(e)]))};
 const run=()=>{raf=0;if(layout()!==mode)for(const e of items()){const a=old.get(e);if(!a||!a.w)continue;const b=pos(e);if(!b.w)continue;const x=a.x-b.x,y=a.y-b.y;if(Math.abs(x)+Math.abs(y)<8||Math.abs(y)>innerHeight)continue;anims.get(e)?.cancel();anims.set(e,e.animate([{translate:`${x}px ${y}px`},{translate:'0px 0px'}],{duration:320,easing:'cubic-bezier(.2,.8,.2,1)'}))}save()};
 addEventListener('resize',()=>{raf||=requestAnimationFrame(run)});
 addEventListener('pointerdown',save,{passive:true});setTimeout(save,1500)})();
+</script>
+<style id="collapse-masonry">
+html body:not(.chat-full) .top{transform:none!important;pointer-events:auto!important}
+html body #mini{display:none!important}
+html body .app .top .hr{max-height:110px;transition:max-height .35s ease,opacity .25s ease,padding .35s ease,transform .35s ease}
+html body.sm2 .app .top .hr{max-height:0!important;padding-top:0!important;padding-bottom:0!important;opacity:0;transform:translateY(-10px);overflow:hidden;pointer-events:none}
+html body.sm2 .app .top:not(:has(.tabs:not(:empty))) .hr{max-height:64px!important;opacity:1;transform:none;pointer-events:auto;padding-block:6px!important}
+@media (min-width:900px) and (max-width:1100px),(min-width:1440px){
+ html body #feed:has(>.post){grid-auto-rows:2px;row-gap:0!important}
+}
+</style>
+<script>
+/* układ kafelkowy bez dziur: każdy element zajmuje tyle wierszy, ile ma wysokości */
+(()=>{const f=document.getElementById('feed');if(!f)return;let raf=0;
+const lay=()=>{raf=0;const on=getComputedStyle(f).gridAutoRows==='2px';for(const e of f.children){const v=on?'span '+Math.max(1,Math.ceil((e.offsetHeight+(e.offsetHeight?12:0))/2)):'';if(e.style.gridRowEnd!==v)e.style.gridRowEnd=v}};
+const q=()=>{raf||=requestAnimationFrame(lay)},ro=new ResizeObserver(q);
+const scan=()=>{for(const e of f.children)ro.observe(e);q()};
+new MutationObserver(scan).observe(f,{childList:true});ro.observe(f);addEventListener('resize',q);scan()})();
 </script>
 </body></html>
